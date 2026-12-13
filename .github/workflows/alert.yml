@@ -1,0 +1,53 @@
+name: Blinkit alert
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blinkit
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install playwright
+      - run: playwright install --with-deps chromium
+
+      - name: Run check
+        run: python alert_once.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LATITUDE: ${{ secrets.LATITUDE }}
+          LONGITUDE: ${{ secrets.LONGITUDE }}
+
+      - name: Save debug screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug
+          path: debug.png
+          retention-days: 1
+
+      - name: Remember alerted products
+        run: |
+          if [ -n "$(git status --porcelain alerted.json)" ]; then
+            git config user.name "alert-bot"
+            git config user.email "alert-bot@users.noreply.github.com"
+            git add alerted.json
+            git commit -m "update alerted products"
+            git push
+          fi
