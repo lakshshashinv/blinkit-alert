@@ -8,9 +8,10 @@ from playwright.sync_api import sync_playwright
 # ---------- SETTINGS ----------
 SEARCH_TERM = "hot wheels"
 WANTED_MODELS = [
-    "bone shaker",
-    "kei swap",
-    # add your models here
+    "Hot Wheels nissan skyline gt-r",
+    "Hot Wheels Nissan skyline HT 2000GT-X",
+    "Hot Wheels Toyota supra",
+    "Hot Wheels Fast and Furious Edition Toyota Supra Die Cast Car",
 ]
 MAX_PRICE = 1500
 ALERTED_FILE = "alerted.json"
