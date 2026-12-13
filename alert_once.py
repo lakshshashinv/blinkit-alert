@@ -21,8 +21,9 @@ ALERTED_FILE = "alerted.json"
 
 TOKEN = os.environ.get("TELEGRAM_TOKEN", "9228889561:AAEraiGP1hcbVS_6lBOM35SQxMGkPZ58Y6U")
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "6967300895")
-LAT = float(os.environ.get("LATITUDE", "0"))
-LON = float(os.environ.get("LONGITUDE", "0"))
+#LAT = float(os.environ.get("LATITUDE", "0"))
+#LON = float(os.environ.get("LONGITUDE", "0"))
+STATE_B64 = os.environ.get("BLINKIT_STATE", "")
 
 
 def send_telegram(msg):
@@ -113,12 +114,17 @@ def main():
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        ctx = browser.new_context(
-            geolocation={"latitude": LAT, "longitude": LON},
-            permissions=["geolocation"],
-            locale="en-IN",
-            timezone_id="Asia/Kolkata",
-        )
+        state = None
+        if STATE_B64:
+             with open("state.json", "wb") as f:
+                 f.write(base64.b64decode(STATE_B64))
+             state = "state.json"
+
+         ctx = browser.new_context(
+             storage_state=state,
+             locale="en-IN",
+             timezone_id="Asia/Kolkata",
+         )
         page = ctx.new_page()
 
         matches = find_matches(page)
