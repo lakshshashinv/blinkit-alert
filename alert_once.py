@@ -14,6 +14,7 @@ WANTED_MODELS = [
     "Hot Wheels Nissan skyline HT 2000GT-X",
     "Hot Wheels Toyota supra",
     "Hot Wheels Fast and Furious Edition Toyota Supra Die Cast Car",
+    "Bone chaker",
 ]
 MAX_PRICE = 1500
 ALERTED_FILE = "alerted.json"
