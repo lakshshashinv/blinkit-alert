@@ -109,23 +109,23 @@ def resolve_link(page, name):
         print("Could not get product link:", type(e).__name__)
     return search_url
 
-
 def main():
     alerted = load_alerted()
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
+
         state = None
         if STATE_B64:
-             with open("state.json", "wb") as f:
-                 f.write(base64.b64decode(STATE_B64))
-             state = "state.json"
+            with open("state.json", "wb") as f:
+                f.write(gzip.decompress(base64.b64decode(STATE_B64)))
+            state = "state.json"
 
-         ctx = browser.new_context(
-             storage_state=state,
-             locale="en-IN",
-             timezone_id="Asia/Kolkata",
-         )
+        ctx = browser.new_context(
+            storage_state=state,
+            locale="en-IN",
+            timezone_id="Asia/Kolkata",
+        )
         page = ctx.new_page()
 
         matches = find_matches(page)
@@ -146,3 +146,5 @@ def main():
 
 
 main()
+
+
